@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="How Adebay Rosczyk designed Lasso Loop’s photo contribution experience, from early exploration to an interactive mobile prototype.">
+  <title>Lasso Loop — Adebay Rosczyk</title>
+
+  <link href="style.css?v=development" rel="stylesheet">
+  <link href="lasso-case.css?v=6" rel="stylesheet">
+  <script defer src="script.js?v=6"></script>
+  <script defer src="lasso-demo-art.js?v=2"></script>
+  <script defer src="prototypes.js?v=11"></script>
+  <script defer src="lasso-case.js"></script>
+
+  <link rel="stylesheet" href="device-mockups.css">
+<link rel="stylesheet" href="portfolio-type.css?v=2">
+</head>
+<body class="lasso-case">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="site-name" href="index.html">Adebay Rosczyk</a>
+    <nav aria-label="Main navigation">
+      <a aria-current="location" href="index.html#work">Work</a>
+      <a href="playground.html">Playground</a>
+      <a href="about.html">About Me</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="case-cover">
+      <div class="wrap case-cover-inner">
+        <div class="case-cover-copy">
+          <a class="back-link" href="index.html#work">← All work</a>
+          <span class="case-kicker">Client project · SI 307</span>
+          <h1>Lasso Loop</h1>
+          <p>Helping people photograph and label everyday containers for a home recycling system.</p>
+          <a class="case-action" href="#try">Try the prototype <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="case-hero-visual" aria-label="Photo capture, material selection, and contribution review">
+          <span class="device-mockup device-lasso device-silver case-phone-left"><span class="device-screen"><img src="assets/lasso/03-camera-framing.svg" alt="Camera view with framing corners around a plastic bottle" width="390" height="844"></span></span>
+          <span class="device-mockup device-lasso device-black case-phone-middle"><span class="device-screen"><img src="assets/lasso/09-selected-pet-plastic.svg" alt="Material picker with PET plastic selected" width="390" height="844"></span></span>
+          <span class="device-mockup device-lasso device-silver case-phone-right"><span class="device-screen"><img src="assets/lasso/11-review-pet-plastic.svg" alt="Review screen with the chosen photo and its material label" width="390" height="844"></span></span>
+        </figure>
+      </div>
+    </div>
+
+    <div class="wrap case-layout">
+      <aside class="case-sidebar">
+        <div class="case-mode" role="group" aria-label="Case study length" hidden>
+          <button type="button" data-mode="full" aria-pressed="true">Full case study</button>
+          <button type="button" data-mode="summary" aria-pressed="false">Quick read</button>
+        </div>
+        <details class="case-contents" open>
+          <summary>On this page</summary>
+          <nav aria-label="Case study sections">
+            <a href="#overview" aria-current="location">Overview</a>
+            <a href="#starting-point" data-full>Starting point</a>
+            <a href="#iterations" data-full>Design iterations</a>
+            <a href="#contributions" data-full>After submission</a>
+            <a href="#try">Interactive prototype</a>
+            <a href="#reflection">Reflection</a>
+          </nav>
+        </details>
+      </aside>
+
+      <article class="case-article" aria-label="Lasso Loop case study">
+        <section class="case-section case-overview" id="overview" aria-labelledby="overview-title">
+          <span class="case-kicker">Overview</span>
+          <h2 id="overview-title">A useful contribution starts with a clear photo and a label people can choose confidently.</h2>
+          <p>Lasso develops a home recycling appliance. For this client project, I designed a mobile contribution flow that asks people to photograph a container, identify its material, and review both before submitting.</p>
+          <dl class="case-facts">
+            <div><dt>Role</dt><dd>UX designer</dd></div>
+            <div><dt>When</dt><dd>Fall 2026</dd></div>
+            <div><dt>Scope</dt><dd>Capture, material selection, contribution history</dd></div>
+            <div><dt>Deliverable</dt><dd>Interactive Figma prototype</dd></div>
+          </dl>
+          <div class="case-quick" hidden>
+            <h3>What changed across iterations</h3>
+            <ul>
+              <li><strong>Photo setup.</strong> I shortened the checklist and added a concrete framing example.</li>
+              <li><strong>Material selection.</strong> I put familiar containers next to each label and kept an explicit option for uncertainty.</li>
+              <li><strong>Upload recovery.</strong> I kept the photo and label visible so users could retry with their work intact.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section" id="starting-point" data-full aria-labelledby="starting-title">
+          <span class="case-kicker">Starting point</span>
+          <h2 id="starting-title">Start with one container and one guided task</h2>
+          <p>I explored batch capture and prompts for requested materials alongside a guided flow. I focused the core prototype on one container at a time so the contributor could connect a photo to its label and check both before submitting.</p>
+          <figure class="case-figure">
+            <img src="assets/lasso-case/interaction-sketches.png" alt="Eight early interaction sketches covering camera framing, photo review, material selection, identification help, feedback, editing, and contribution prompts" width="1061" height="710" loading="lazy">
+            <figcaption>Early sketches explored what happens before capture, at the material decision, and after submission.</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <img src="assets/lasso-case/task-flow.webp" alt="Early Lasso Loop task flow connecting capture, material choice, review, and recovery" width="2940" height="1785" loading="lazy">
+            <figcaption>The early task flow maps the main contribution path and where someone could recover or go back.</figcaption>
+          </figure>
+          <h3>Where the flow needed more support</h3>
+          <p>In the heuristic review, I identified material recognition as the biggest issue. The picker depended on short descriptions, and more detailed guidance lived on a separate screen. The review also surfaced a tension I would test further: setup tips can help on a first contribution, but they may slow down a repeat one.</p>
+        </section>
+
+        <section class="case-section" id="iterations" data-full aria-labelledby="iterations-title">
+          <span class="case-kicker">Design iterations</span>
+          <h2 id="iterations-title">Three changes that made the next step clearer</h2>
+          <div class="case-iterations">
+            <article class="case-decision">
+              <h3>Make a clear photo easier to take</h3>
+              <p>The earlier setup described what a good photo should look like. I paired a framing example with a shorter checklist and gave people two ways forward: open the camera or choose a photo they already have.</p>
+              <div class="case-comparison">
+                <figure><div><img src="assets/lasso-case/mid-guide.webp" alt="Earlier photo setup with three text instructions and a bottle photograph" width="585" height="1460" loading="lazy"></div><figcaption><strong>Mid-fi</strong> Longer setup instructions</figcaption></figure>
+                <figure><div><img src="assets/lasso/02-prepare-for-your-photo.svg" alt="Revised setup with a framing example, a shorter checklist, and camera and library actions" width="390" height="844" loading="lazy"></div><figcaption><strong>After</strong> A framing example and two ways to add a photo</figcaption></figure>
+              </div>
+            </article>
+            <article class="case-decision">
+              <h3>Give people a way to label uncertainty</h3>
+              <p>I added familiar container examples for labels such as PET and HDPE and kept <em>Unknown / other</em> in the picker. The material guide offers more help, and the review screen puts the selected label next to the photo before submission.</p>
+              <div class="case-comparison">
+                <figure><div><img src="assets/lasso-case/mid-material.webp" alt="Earlier picker with a short list of material labels and a separate help link" width="585" height="1374" loading="lazy"></div><figcaption><strong>Mid-fi</strong> Short descriptions under each label</figcaption></figure>
+                <figure><div><img src="assets/lasso/08-choose-material.svg" alt="Revised picker with examples under each material and the Unknown / other option" width="390" height="844" loading="lazy"></div><figcaption><strong>After</strong> Familiar examples where people make the choice</figcaption></figure>
+              </div>
+            </article>
+            <article class="case-decision">
+              <h3>Keep the photo and label available for retry</h3>
+              <p>The early error screen said the photo and material choice did not go through. In the revised screen, the same photo and label stay visible, with a clear retry action and a way back to review.</p>
+              <div class="case-comparison">
+                <figure><div><img src="assets/lasso-case/mid-error.webp" alt="Earlier upload error dominated by a red alert icon without the draft photo" width="585" height="1296" loading="lazy"></div><figcaption><strong>Mid-fi</strong> The error took over the screen</figcaption></figure>
+                <figure><div><img src="assets/lasso/14-upload-failed-pet-plastic.svg" alt="Revised error showing the saved photo and PET plastic label alongside Retry upload and Back to review" width="390" height="844" loading="lazy"></div><figcaption><strong>After</strong> The draft stays visible and ready to retry</figcaption></figure>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="case-section" id="contributions" data-full aria-labelledby="contribution-title">
+          <span class="case-kicker">After submission</span>
+          <h2 id="contribution-title">Show contributors what they’ve added</h2>
+          <p>The photo history made it possible to recognize a submission, return to it, and correct its label. In a later iteration, I brought recent activity and the material breakdown together so contributors could see both individual photos and the mix of materials they had submitted.</p>
+          <div class="contribution-board">
+            <section class="contribution-mode" aria-labelledby="light-mode-title">
+              <h3 id="light-mode-title">Light mode</h3>
+              <div class="contribution-screens">
+                <figure>
+                  <figcaption>Home</figcaption>
+                  <img src="assets/lasso-case/contributions/light-home.svg" alt="Home screen with a contribution button and a link to recent activity in light mode" width="390" height="844" loading="lazy">
+                </figure>
+                <figure>
+                  <figcaption>Appearance in menu</figcaption>
+                  <img src="assets/lasso-case/contributions/light-menu.svg" alt="Home menu with the dark mode toggle in light mode" width="390" height="844" loading="lazy">
+                </figure>
+                <figure>
+                  <figcaption>Contributions overview</figcaption>
+                  <img src="assets/lasso-case/contributions/light-overview.svg" alt="Contributions overview with the total photo count and recent activity in light mode" width="390" height="844" loading="lazy">
+                </figure>
+                <figure>
+                  <figcaption>Material breakdown</figcaption>
+                  <img src="assets/lasso-case/contributions/light-breakdown.svg" alt="Material breakdown with the pie chart and counts for plastic, glass, and metal in light mode" width="390" height="844" loading="lazy">
+                </figure>
+              </div>
+            </section>
+            <section class="contribution-mode" aria-labelledby="dark-mode-title">
+              <h3 id="dark-mode-title">Dark mode</h3>
+              <div class="contribution-screens">
+                <figure>
+                  <figcaption>Home</figcaption>
+                  <img src="assets/lasso-case/contributions/dark-home.svg" alt="Home screen with a contribution button and a link to recent activity in dark mode" width="390" height="844" loading="lazy">
+                </figure>
+                <figure>
+                  <figcaption>Appearance in menu</figcaption>
+                  <img src="assets/lasso-case/contributions/dark-menu.svg" alt="Home menu with the dark mode toggle in dark mode" width="390" height="844" loading="lazy">
+                </figure>
+                <figure>
+                  <figcaption>Contributions overview</figcaption>
+                  <img src="assets/lasso-case/contributions/dark-overview.svg" alt="Contributions overview with the total photo count and recent activity in dark mode" width="390" height="844" loading="lazy">
+                </figure>
+                <figure>
+                  <figcaption>Material breakdown</figcaption>
+                  <img src="assets/lasso-case/contributions/dark-breakdown.svg" alt="Material breakdown with the pie chart and counts for plastic, glass, and metal in dark mode" width="390" height="844" loading="lazy">
+                </figure>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="case-section" id="try" aria-labelledby="try-title">
+          <span class="case-kicker">Interactive prototype</span>
+          <h2 id="try-title">Try a contribution</h2>
+          <p>Start at Home to contribute a sample photo. Use the scenario controls to try a failed upload or edit a past contribution. Camera access and upload are simulated.</p>
+          <p><a class="text-link" href="https://www.figma.com/design/cIbQztZTG75dbtmtdQpiui/Untitled?node-id=122-12540">See the full screen set in Figma</a></p>
+          <div class="case-prototype" data-lasso-mount></div>
+          <noscript><p>The interactive demo requires JavaScript. The full case study includes screenshots of the flow.</p></noscript>
+        </section>
+
+        <section class="case-section" id="reflection" aria-labelledby="reflection-title">
+          <span class="case-kicker">Reflection</span>
+          <h2 id="reflection-title">Test whether people can label unfamiliar containers</h2>
+          <p>The next question I’d test is whether people can distinguish similar materials using a container they have at home. I’d watch when they open the guide, when they choose <em>Unknown / other</em>, and whether repeat contributors want to skip the setup tips.</p>
+          <details class="case-deck" data-full>
+            <summary>View the original design presentation</summary>
+            <div class="deck" data-deck="lasso">
+              <div class="deck-stage"><img alt="Lasso Loop project cover" data-deck-image loading="lazy" src="assets/lasso-slides/01-cover.svg"></div>
+              <div class="deck-controls"><p data-deck-caption>Cover</p><div class="deck-arrows"><button aria-label="Previous slide" class="icon-btn" data-deck-prev>←</button><span data-deck-count>01 / 09</span><button aria-label="Next slide" class="icon-btn" data-deck-next>→</button></div></div>
+              <script class="deck-data" type="application/json">[["assets/lasso-slides/01-cover.svg","Cover"],["assets/lasso-slides/02-executive-summary.svg","Executive summary"],["assets/lasso-slides/03-progress-and-feedback.svg","Progress and feedback"],["assets/lasso-slides/04-material-guidance.svg","Material guidance"],["assets/lasso-slides/05-recoverable-errors.svg","Recoverable errors"],["assets/lasso-slides/06-flexible-photo-input.svg","Flexible photo input"],["assets/lasso-slides/07-visual-photo-history.svg","Visual photo history"],["assets/lasso-slides/08-three-design-revisions.svg","Three design revisions"],["assets/lasso-slides/09-ai-disclosure.svg","AI disclosure"]]</script>
+            </div>
+          </details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer wrap"><small>© 2026 Adebay Rosczyk</small></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <div aria-hidden="true" id="portfolio-cursor"></div>
+</body>
+</html>

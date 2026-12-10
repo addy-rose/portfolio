@@ -1,0 +1,45 @@
+/* Portfolio headings share a scale. Embedded project interfaces use their own type. */
+main#main {
+  --portfolio-display: Georgia, "Times New Roman", serif;
+  --portfolio-page-title: clamp(2.6rem, 6vw, 5.2rem);
+  --portfolio-section-title: clamp(1.9rem, 3.7vw, 3.3rem);
+  --portfolio-card-title: clamp(1.5rem, 2.7vw, 2.15rem);
+  --portfolio-subheading: clamp(1.25rem, 2vw, 1.65rem);
+}
+
+main#main h1 {
+  font: 400 var(--portfolio-page-title)/1.07 var(--portfolio-display);
+  letter-spacing: -.045em;
+  overflow-wrap: break-word;
+}
+
+main#main :is(.section-head, .case-section, .refresh-chapter) h2 {
+  font: 400 var(--portfolio-section-title)/1.1 var(--portfolio-display);
+  letter-spacing: -.035em;
+}
+
+main#main :is(.work-bottom, .playground-card-caption) h2 {
+  font: 400 var(--portfolio-card-title)/1.14 var(--portfolio-display);
+  letter-spacing: -.03em;
+}
+
+main#main :is(.case-section, .visual-process, .palette-study) h3 {
+  font: 400 var(--portfolio-subheading)/1.2 var(--portfolio-display);
+  letter-spacing: -.02em;
+}
+
+.header .site-name {
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(1.125rem, 2.2vw, 1.625rem)/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.035em;
+  text-decoration: none;
+}
+
+.header .site-name a { color: inherit; text-decoration: none; }
+
+@media (max-width: 400px) {
+  .header { gap: 10px; }
+  .header nav { gap: 11px; font-size: .75rem; }
+  .header nav a { white-space: nowrap; }
+}

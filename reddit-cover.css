@@ -1,0 +1,71 @@
+/* Fit the project captures into a scalable laptop shell and the existing phone asset. */
+.reddit-device-composition {
+  display: grid;
+  grid-template-columns: minmax(0, 4.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+  width: min(87%, 540px);
+  padding-block: 4%;
+}
+
+.reddit-laptop {
+  display: block;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 8px 9px #20282235);
+}
+
+.reddit-laptop-lid {
+  display: block;
+  width: 92%;
+  margin-inline: auto;
+  padding: 2% 1.6% 1.7%;
+  border: 1px solid #737675;
+  border-radius: 2.6% 2.6% 1% 1% / 4% 4% 2% 2%;
+  background: #161819;
+}
+
+.reddit-laptop-viewport {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.reddit-laptop-base {
+  position: relative;
+  display: block;
+  height: clamp(4px, 1.1vw, 11px);
+  border-radius: 2px 2px 6% 6% / 2px 2px 100% 100%;
+  background: linear-gradient(#d6d8d4, #858784 64%, #444644);
+}
+
+.reddit-laptop-base::after {
+  position: absolute;
+  inset: 0 41% auto;
+  height: 40%;
+  border-radius: 0 0 4px 4px;
+  background: #717370;
+  content: "";
+}
+
+.reddit-laptop-viewport img,
+.reddit-phone-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reddit-mobile-device {
+  transform: rotate(9deg);
+}
+
+.reddit-phone-page {
+  position: absolute;
+  inset: 6.5% 0 0;
+  display: grid;
+  grid-template-rows: 62fr 777fr;
+  background: #ff4500;
+}
+
+.reddit-phone-page img { height: 100%; min-height: 0; }

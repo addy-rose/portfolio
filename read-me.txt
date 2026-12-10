@@ -1,0 +1,38 @@
+JAYJAY — PORTFOLIO / REVIEW UPDATE
+
+PUBLISH TO YOUR EXISTING NETLIFY PROJECT
+Unzip JayJay-Portfolio-Netlify.zip and drag the JayJay-Portfolio folder into your existing Netlify project's manual deployment area. index.html must sit directly inside the folder. No build command is required. Use the existing project to retain your website address.
+
+THIS UPDATE
+1. Course poster process: the supplied color-exploration palette is now included, with shorter first-person process notes.
+2. Project access: each main project and Playground cover is one direct link. View project appears over the image on hover or keyboard focus, and remains visible on touch devices. Duplicate prototype buttons and diagonal-arrow decoration were removed from portfolio project actions. Portfolio surfaces are rounded.
+3. Format: concise introduction and prominent project covers. The supplied reference informed structure only; its copy and visual styling were not reproduced.
+4. Toolkit: Figma, Adobe Creative Cloud, Claude Code, OpenAI Codex.
+5. Lasso Loop: a three-step visual overview, layered screen presentation, visitor-controlled transitions, larger live prototype, and a current-step indicator.
+6. Readability: increased body, label, caption, and control sizes throughout the portfolio. Original design files remain available for closer inspection.
+7. Reddit correction: each value now uses the original collapsed text and corresponding artwork from the supplied slides. Expanded copy appears above the Read less button. The expansion text is illustrative portfolio-prototype copy; the original design files did not include expanded states.
+
+INTERACTIONS
+Project covers are links and work with keyboard focus and Enter.
+A circle cursor changes size and opacity over links and imagery on fine-pointer devices. Touch and reduced-motion devices retain the native cursor. Text fields retain the text cursor.
+Lasso includes sample photo capture/library, material choices, guidance, upload feedback, retry, label corrections, and deletion. The camera and upload are simulated; no real account is used.
+Reddit includes desktop/mobile presentation, menu navigation, original values, local posting/commenting, voting, and Read more/Read less. Demo content remains only in the page session.
+Reddit design files are grouped under Layouts, Components, and Presentation.
+Playground includes eight selectable posters, source-to-composition comparisons, color exploration, original process boards, and the botanical monogram study.
+Design galleries enlarge on click; Escape closes. Slide decks and grouped design tabs support keyboard arrow navigation.
+
+PREVIEW LOCALLY
+The Lasso SVG prototype loads through fetch. For the complete local experience, run python3 -m http.server 8000 from inside this folder and open http://localhost:8000. Uploading to Netlify also enables the complete experience.
+
+CONTENT AND CREDITS
+JayJay remains the draft name and AR the monogram. No professional email, LinkedIn, or résumé was invented.
+Project artifacts come from the supplied files and earlier Lasso work. AI assisted the portfolio writing, implementation, and interactive reconstructions.
+Original case-study artwork is retained; web exports are optimized for delivery. Poster registration labels are part of graphic artwork, not live registration controls.
+Lasso photo and icon credits: assets/PHOTO-CREDITS.txt and assets/ICON-LICENSE.txt.
+Font credits: assets/fonts/LICENSE-Roboto.txt and LICENSE-DejaVu.txt.
+Reddit artwork and collapsed values copy are from the supplied study files. The student study is not commissioned by or affiliated with Reddit.
+The symbolic study board credits its botanical illustration to James Edward Smith and James Sowerby.
+Keep the complete assets folder when deploying.
+
+PAGES
+index.html / lasso.html / reddit.html / playground.html / library.html / 404.html

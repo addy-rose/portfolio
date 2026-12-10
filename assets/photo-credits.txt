@@ -1,0 +1,24 @@
+LASSO LOOP PHOTO CREDITS
+
+Login and Home background — supplied Lasso artwork (bg-grey-p-1080(1).png and Lasso-Logo-Black.png)
+
+Camera, existing-photo demo, review, submission, and dim-light example — nerea arance, Water Bottle with Blue Bottle Cap
+https://www.pexels.com/photo/water-bottle-with-blue-bottle-cap-11860563/
+
+Recent history — MART PRODUCTION, Photo of a Person's Hand Holding a Bottle of Water
+https://www.pexels.com/photo/photo-of-a-person-s-hand-holding-a-bottle-of-water-8217498/
+
+Used plastic bottle history — Wikimedia Commons, Empty Plastic Bottle.jpg
+https://commons.wikimedia.org/wiki/File:Empty_Plastic_Bottle.jpg
+CC0 1.0. Resized for the prototype.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Empty glass bottle history — Santeri Viinamäki, Clear empty glass bottle.jpg
+https://commons.wikimedia.org/wiki/File:Clear_empty_glass_bottle.jpg
+CC BY-SA 4.0. Resized for the prototype. The photo remains under the same license.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Pexels License
+https://www.pexels.com/license/
+
+The three before images are excerpts from the supplied Assignment 4 design.

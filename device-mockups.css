@@ -1,0 +1,62 @@
+/* Hardware exports from the supplied iPhone mockups Community file. */
+.device-mockup {
+  --shell: url("assets/project-refresh/iphone-14-silver.png");
+  position: relative;
+  display: block;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 418 / 849;
+  background: var(--shell) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 9px 14px #20282235);
+}
+
+.device-black { --shell: url("assets/project-refresh/iphone-14-space-black.png"); }
+.device-screen {
+  position: absolute;
+  inset: 2.15% 5% 2% 4.8%;
+  display: block;
+  overflow: hidden;
+  border-radius: 11.3% / 5.2%;
+  background: #f7f8f5;
+}
+.device-mockup .device-screen > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.device-lasso .device-screen > img {
+  position: absolute;
+  inset: 6.5% 0 0;
+  height: 93.5%;
+}
+.device-lasso::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--shell) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.work-visual .device-trio { align-items: center; padding: 30px 12px 0; }
+.device-trio .device-mockup { width: min(25%, 186px); }
+.device-trio .device-mockup:first-child { transform: rotate(-6deg) translateY(8px); }
+.device-trio .device-mockup:last-child { transform: rotate(6deg) translateY(8px); }
+.mood-cover .device-mockup { width: clamp(105px, 20vw, 184px); transform: rotate(-6deg); }
+.refresh-hero .device-mockup,
+.refresh-phone-media .device-mockup { max-width: 250px; margin-inline: auto; }
+
+.case-hero-visual .device-mockup { width: min(100%, 197px); }
+.device-trio .device-screen > img { transform: none !important; }
+
+@media (max-width: 600px) {
+  .work-visual .device-trio { padding-top: 26px; }
+  .device-trio .device-mockup { width: min(25%, 143px); }
+  .case-hero-visual .device-mockup { width: min(97%, 139px); }
+}
