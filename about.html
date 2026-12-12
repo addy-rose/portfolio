@@ -8,10 +8,10 @@
   <title>About Me — Adebay Rosczyk</title>
 
   <link href="style.css?v=development" rel="stylesheet">
-  <link href="about.css?v=9" rel="stylesheet">
+  <link href="about.css?v=10" rel="stylesheet">
   <script defer src="script.js?v=6"></script>
 <link rel="stylesheet" href="portfolio-type.css?v=2">
-  <script defer src="about-reading.js"></script>
+  <script defer src="about-reading.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,16 +33,16 @@
           <ul class="toolkit-list"><li>Figma</li><li>Adobe Creative Cloud</li><li>Claude Code</li><li>OpenAI Codex</li></ul>
         </div>
       </div>
-      <img class="about-portrait" src="assets/about/portrait.webp" alt="Adebay smiling while seated on a yellow bench" width="640" height="1136">
+      <img class="about-portrait" src="assets/about/illustrated-portrait.webp" alt="Illustration of Adebay with side-parted 4C coils and oval glasses" width="541" height="535">
     </section>
     <section class="reading-section" aria-labelledby="currently-reading">
       <div class="reading-heading">
         <h2 id="currently-reading">Currently reading</h2>
         <button class="reading-pause" type="button">Pause</button>
       </div>
-      <p class="reading-hint">Tap for a quote.</p>
+      <p class="reading-hint" id="reading-hint">Tap a book for a quote.</p>
       <div class="reading-panel">
-        <div class="reading-window" tabindex="0" aria-label="Book covers">
+        <div class="reading-window" tabindex="0" aria-label="Book covers" aria-describedby="reading-hint">
           <div class="reading-track"></div>
         </div>
         <div class="reading-quote" aria-live="polite" aria-atomic="true"></div>

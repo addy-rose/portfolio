@@ -28,89 +28,101 @@ const track = panel.querySelector('.reading-track');
 const quote = panel.querySelector('.reading-quote');
 const pause = document.querySelector('.reading-pause');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let pinnedBook;
-
-function reveal(book) {
+function reveal(book, includeTitle = false) {
   const line = document.createElement('p');
   const credit = document.createElement('cite');
   line.textContent = '“' + book.quote + '”';
-  credit.textContent = book.author;
+  credit.textContent = includeTitle ? book.author + ' · ' + book.title : book.author;
   quote.replaceChildren(line, credit);
   quote.dataset.visible = 'true';
   panel.dataset.quoteOpen = 'true';
 }
 
 function dismiss() {
-  pinnedBook = undefined;
   quote.replaceChildren();
   quote.dataset.visible = 'false';
   panel.dataset.quoteOpen = 'false';
 }
 
-function makeRow(duplicate) {
-  const group = document.createElement('div');
-  group.className = 'reading-group';
-  if (duplicate) group.setAttribute('aria-hidden', 'true');
-  for (const book of reading) {
-    const button = document.createElement('button');
-    const cover = document.createElement('img');
-    button.type = 'button';
-    button.className = 'reading-book';
-    button.setAttribute('aria-label', 'Read a quote from ' + book.title);
-    if (duplicate) button.tabIndex = -1;
-    cover.src = book.cover;
-    cover.alt = '';
-    cover.decoding = 'async';
-    button.append(cover);
-    button.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') reveal(book);
-    });
-    button.addEventListener('focus', () => reveal(book));
-    button.addEventListener('pointerdown', event => {
-      if (duplicate) event.preventDefault();
-    });
-    button.addEventListener('click', () => {
-      if (pinnedBook === book) {
-        dismiss();
-      } else {
-        pinnedBook = book;
-        reveal(book);
-      }
-    });
-    group.append(button);
+function startFlatCarousel() {
+  let pinnedBook;
+
+  function dismissFlatQuote() {
+    pinnedBook = undefined;
+    dismiss();
   }
-  return group;
+
+  function makeRow(duplicate) {
+    const group = document.createElement('div');
+    group.className = 'reading-group';
+    if (duplicate) group.setAttribute('aria-hidden', 'true');
+    for (const book of reading) {
+      const button = document.createElement('button');
+      const cover = document.createElement('img');
+      button.type = 'button';
+      button.className = 'reading-book';
+      button.setAttribute('aria-label', 'Read a quote from ' + book.title);
+      if (duplicate) button.tabIndex = -1;
+      cover.src = book.cover;
+      cover.alt = '';
+      cover.decoding = 'async';
+      button.append(cover);
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') reveal(book);
+      });
+      button.addEventListener('focus', () => reveal(book));
+      button.addEventListener('pointerdown', event => {
+        if (duplicate) event.preventDefault();
+      });
+      button.addEventListener('click', () => {
+        if (pinnedBook === book) {
+          dismissFlatQuote();
+        } else {
+          pinnedBook = book;
+          reveal(book);
+        }
+      });
+      group.append(button);
+    }
+    return group;
+  }
+
+  track.append(makeRow(false), makeRow(true));
+
+  function setPaused(value) {
+    panel.dataset.paused = String(value);
+    pause.textContent = value ? 'Play' : 'Pause';
+    pause.setAttribute('aria-label', value ? 'Play carousel animation' : 'Pause carousel animation');
+  }
+
+  setPaused(reduced.matches);
+  reduced.addEventListener('change', event => {
+    delete panel.dataset.motionOverride;
+    setPaused(event.matches);
+  });
+
+  pause.addEventListener('click', () => {
+    const resume = panel.dataset.paused === 'true';
+    if (resume && reduced.matches) panel.dataset.motionOverride = 'true';
+    dismissFlatQuote();
+    setPaused(!resume);
+  });
+  panel.addEventListener('pointerleave', () => {
+    if (!pinnedBook && !panel.contains(document.activeElement)) dismissFlatQuote();
+  });
+  panel.addEventListener('focusout', event => {
+    if (!pinnedBook && !panel.contains(event.relatedTarget)) dismissFlatQuote();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') dismissFlatQuote();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (pinnedBook && !panel.contains(event.target)) dismissFlatQuote();
+  });
 }
 
-track.append(makeRow(false), makeRow(true));
-
-function setPaused(value) {
-  panel.dataset.paused = String(value);
-  pause.textContent = value ? 'Play' : 'Pause';
-  pause.setAttribute('aria-label', value ? 'Play carousel animation' : 'Pause carousel animation');
-}
-
-setPaused(reduced.matches);
-reduced.addEventListener('change', event => {
-  delete panel.dataset.motionOverride;
-  setPaused(event.matches);
-});
-
-pause.addEventListener('click', () => {
-  const resume = panel.dataset.paused === 'true';
-  if (resume && reduced.matches) panel.dataset.motionOverride = 'true';
-  dismiss();
-  setPaused(!resume);
-});
-panel.addEventListener('pointerleave', () => {
-  if (!pinnedBook && !panel.contains(document.activeElement)) dismiss();
-});
-panel.addEventListener('focusout', event => {
-  if (!pinnedBook && !panel.contains(event.relatedTarget)) dismiss();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') dismiss();
-});
-document.addEventListener('pointerdown', event => {
-  if (pinnedBook && !panel.contains(event.target)) dismiss();
-});
+import('./about-book-carousel.js')
+  .then(({ enhanceReading }) => enhanceReading({
+    books: reading, panel, track, pause, reducedMotion: reduced, reveal, dismiss
+  }))
+  .catch(startFlatCarousel);

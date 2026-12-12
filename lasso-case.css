@@ -185,6 +185,8 @@
   line-height: 1.66;
 }
 .case-section em { color: var(--case-ink); }
+.case-section .case-persona-link,
+#brand-color p + p { margin-top: 14px; }
 
 .case-facts {
   display: grid;
@@ -286,7 +288,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 390px) minmax(0, 1fr);
   align-items: center;
 }
-.case-prototype .prototype-topline { color: var(--case-muted); }
 .case-prototype .proto-note p { color: var(--case-muted); }
 .case-deck { margin-top: 25px; }
 .case-deck summary {

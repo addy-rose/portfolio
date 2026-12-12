@@ -8,10 +8,10 @@
   <title>Lasso Loop — Adebay Rosczyk</title>
 
   <link href="style.css?v=development" rel="stylesheet">
-  <link href="lasso-case.css?v=6" rel="stylesheet">
+  <link href="lasso-case.css?v=7" rel="stylesheet">
   <script defer src="script.js?v=6"></script>
   <script defer src="lasso-demo-art.js?v=2"></script>
-  <script defer src="prototypes.js?v=11"></script>
+  <script defer src="prototypes.js?v=12"></script>
   <script defer src="lasso-case.js"></script>
 
   <link rel="stylesheet" href="device-mockups.css">
@@ -57,6 +57,7 @@
           <nav aria-label="Case study sections">
             <a href="#overview" aria-current="location">Overview</a>
             <a href="#starting-point" data-full>Starting point</a>
+            <a href="#brand-color">Brand color &amp; accessibility</a>
             <a href="#iterations" data-full>Design iterations</a>
             <a href="#contributions" data-full>After submission</a>
             <a href="#try">Interactive prototype</a>
@@ -70,6 +71,7 @@
           <span class="case-kicker">Overview</span>
           <h2 id="overview-title">A useful contribution starts with a clear photo and a label people can choose confidently.</h2>
           <p>Lasso develops a home recycling appliance. For this client project, I designed a mobile contribution flow that asks people to photograph a container, identify its material, and review both before submitting.</p>
+          <p class="case-persona-link"><a class="text-link" href="lasso-personas.html">Meet the two user personas <span aria-hidden="true">→</span></a></p>
           <dl class="case-facts">
             <div><dt>Role</dt><dd>UX designer</dd></div>
             <div><dt>When</dt><dd>Fall 2026</dd></div>
@@ -100,6 +102,13 @@
           </figure>
           <h3>Where the flow needed more support</h3>
           <p>In the heuristic review, I identified material recognition as the biggest issue. The picker depended on short descriptions, and more detailed guidance lived on a separate screen. The review also surfaced a tension I would test further: setup tips can help on a first contribution, but they may slow down a repeat one.</p>
+        </section>
+
+        <section class="case-section" id="brand-color" aria-labelledby="brand-title">
+          <span class="case-kicker">Brand color &amp; accessibility</span>
+          <h2 id="brand-title">Keep Lasso recognizable and make each action easy to read</h2>
+          <p>Lasso Loop wanted the app to feel like part of its existing brand. Color was an important part of that identity, especially the bright yellow used for prominent actions. My challenge was to carry that color into the app while keeping text, buttons, and feedback easy to read for older contributors like Heather Banks, the primary persona in my product requirements document.</p>
+          <p>Heather's profile called for high contrast, large touch targets, plain language, and a visible confirmation. I paired yellow action buttons with dark text and used light neutral surfaces and muted greens around them. On the material picker and submission screens, I paired color with material names, selection indicators, and explicit status text so people could see what they had chosen and whether their photo went through.</p>
         </section>
 
         <section class="case-section" id="iterations" data-full aria-labelledby="iterations-title">

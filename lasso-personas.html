@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Meet Heather Banks and Marcus Chen, the two user personas from the Lasso Loop product requirements document.">
+  <title>Lasso Loop User Personas — Adebay Rosczyk</title>
+  <link rel="stylesheet" href="style.css?v=development">
+  <link rel="stylesheet" href="portfolio-type.css?v=2">
+  <link rel="stylesheet" href="lasso-personas.css">
+  <script defer src="script.js?v=6"></script>
+</head>
+<body class="persona-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="site-name" href="index.html">Adebay Rosczyk</a>
+    <nav aria-label="Main navigation">
+      <a aria-current="location" href="index.html#work">Work</a>
+      <a href="playground.html">Playground</a>
+      <a href="about.html">About Me</a>
+    </nav>
+  </header>
+
+  <main class="wrap persona-main" id="main">
+    <a class="persona-back" href="lasso.html">← Back to Lasso Loop</a>
+    <h1>User personas</h1>
+    <p class="persona-intro">The Lasso Loop product requirements document describes two ways people might use the app. Heather wants to feel sure she’s doing it right. Marcus wants to contribute quickly and see what his effort adds up to.</p>
+
+    <div class="persona-cards">
+      <nav class="persona-tabs" aria-label="Choose a persona">
+        <a id="heather" href="#heather" aria-controls="heather-card">Heather Banks</a>
+        <a id="marcus" href="#marcus" aria-controls="marcus-card">Marcus Chen</a>
+      </nav>
+
+      <article class="persona-card" id="heather-card" aria-labelledby="heather-title">
+        <header class="persona-card-header">
+          <div>
+            <span class="persona-role">Primary persona</span>
+            <h2 id="heather-title">Heather Banks</h2>
+            <p>63 · Retired communications administrator</p>
+          </div>
+          <img src="assets/lasso-case/heather-banks.svg" alt="" width="300" height="270">
+        </header>
+        <dl class="persona-details">
+          <div><dt>At home</dt><dd>Lives with her husband in a suburban home. She wants to simplify recycling and reduce household waste.</dd></div>
+          <div><dt>How she uses tech</dt><dd>Uses her phone for texts, email, news, and photos. She reads directions carefully and prefers a predictable sequence when an app is new to her.</dd></div>
+          <div><dt>Where she gets stuck</dt><dd>Small type, unexplained icons, and too many choices make it hard to know what to do next. She recognizes glass and aluminum but may be unsure which plastic to choose.</dd></div>
+          <div><dt>What helps</dt><dd>High contrast, large touch targets, and one clear action at a time. Familiar examples and an “Unknown / other” option help her label a container. Retake and cancel controls let her correct mistakes, and a clear confirmation tells her when she’s done.</dd></div>
+        </dl>
+      </article>
+
+      <article class="persona-card" id="marcus-card" aria-labelledby="marcus-title">
+        <header class="persona-card-header">
+          <div>
+            <span class="persona-role">Secondary persona</span>
+            <h2 id="marcus-title">Marcus Chen</h2>
+            <p>42 · Senior project manager</p>
+          </div>
+          <img src="assets/lasso-case/marcus-chen.svg" alt="" width="300" height="270">
+        </header>
+        <dl class="persona-details">
+          <div><dt>At home</dt><dd>Lives with his partner and two children. He wants to save time, reduce waste, and model good recycling habits for his family.</dd></div>
+          <div><dt>How he uses tech</dt><dd>Is comfortable with smartphones, connected appliances, and smart-home devices. He learns new apps by exploring and expects the next action to be clear.</dd></div>
+          <div><dt>Where he gets stuck</dt><dd>Repeated onboarding and extra screens slow him down. He wants to fix a label or remove a photo after submitting it, and he sometimes mixes up PET and HDPE.</dd></div>
+          <div><dt>What helps</dt><dd>Quick access to the camera, optional material definitions, and an editable contribution history. Personal totals and requests for underrepresented materials help him see where his contributions matter.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </main>
+  <footer class="footer wrap"><small>© 2026 Adebay Rosczyk</small></footer>
+  <div aria-hidden="true" id="portfolio-cursor"></div>
+  <script>
+    const personaLinks = document.querySelectorAll('.persona-tabs a');
+    function updateCurrentPersona() {
+      const current = location.hash === '#marcus' ? 'marcus' : 'heather';
+      personaLinks.forEach(link => {
+        if (link.id === current) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange', updateCurrentPersona);
+    updateCurrentPersona();
+  </script>
+</body>
+</html>
