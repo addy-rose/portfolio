@@ -48,7 +48,28 @@
 .device-trio .device-mockup { width: min(25%, 186px); }
 .device-trio .device-mockup:first-child { transform: rotate(-6deg) translateY(8px); }
 .device-trio .device-mockup:last-child { transform: rotate(6deg) translateY(8px); }
-.mood-cover .device-mockup { width: clamp(105px, 20vw, 184px); transform: rotate(-6deg); }
+.mood-cover .mood-cover-phone {
+  background: none;
+  transform: perspective(470px) rotateZ(-7deg) rotateY(16deg) rotateX(8deg);
+}
+
+.mood-cover-phone::before,
+.mood-cover-phone-front {
+  position: absolute;
+  inset: 0;
+}
+
+.mood-cover-phone::before {
+  content: "";
+  border-radius: 18% / 8.75%;
+  transform: translate(-5%, .45%);
+  background: linear-gradient(155deg, #96939b 4%, #f3f0f3 18%, #8b868e 49%, #d9d5db 77%, #69666e 95%);
+  box-shadow: inset 0 0 0 1px #39353e52;
+}
+
+.mood-cover-phone-front {
+  background: var(--shell) center / 100% 100% no-repeat;
+}
 .refresh-hero .device-mockup,
 .refresh-phone-media .device-mockup { max-width: 250px; margin-inline: auto; }
 
