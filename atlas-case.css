@@ -70,7 +70,40 @@
   box-shadow: 0 8px 24px #23362a18;
 }
 
-.atlas-project .atlas-preview figcaption { padding-top: 10px; }
+.atlas-project .refresh-story { max-width: none; }
+
+.atlas-chapter-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px clamp(32px, 6vw, 88px);
+  margin-bottom: clamp(16px, 3vw, 28px);
+}
+
+#atlas-context h2 { margin-bottom: clamp(16px, 3vw, 28px); }
+#atlas-context .atlas-chapter-copy { margin-bottom: 0; }
+
+.atlas-project .atlas-chapter-copy :is(h2, p) { margin-bottom: 0; }
+.atlas-project .atlas-chapter-copy div p { margin-bottom: 8px; }
+
+.atlas-project .refresh-media {
+  gap: 0;
+  margin-inline: auto;
+}
+
+.atlas-project figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-top: 10px;
+}
+
+.atlas-project :is(.atlas-chapter-copy, figcaption) a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 
 @media (max-width: 860px) {
   .atlas-opening {
@@ -79,4 +112,9 @@
   }
 
   .atlas-project #main .atlas-intro h1 { text-wrap: wrap; }
+}
+
+@media (max-width: 680px) {
+  .atlas-chapter-copy { grid-template-columns: minmax(0, 1fr); }
+  #atlas-context .atlas-chapter-copy { row-gap: 20px; }
 }
