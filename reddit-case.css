@@ -1,0 +1,49 @@
+.case-title.reddit-case-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(22px, 5vw, 72px);
+  row-gap: 14px;
+  padding-bottom: 24px;
+}
+
+.reddit-case-hero .back-link {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-bottom: 7px;
+}
+
+.reddit-case-hero-copy {
+  padding-bottom: 12px;
+}
+
+.reddit-case-mascot {
+  align-self: end;
+  justify-self: center;
+  width: min(100%, 400px);
+  height: auto;
+  margin-bottom: -5px;
+  transform: translateY(58px);
+}
+
+.reddit-case-hero + .section {
+  padding-top: 26px;
+}
+
+@media (max-width: 800px) {
+  .case-title.reddit-case-hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+
+  .reddit-case-hero-copy {
+    padding-bottom: 0;
+  }
+
+  .reddit-case-mascot {
+    justify-self: end;
+    width: min(59vw, 262px);
+    margin: 0 5% 0 0;
+    transform: none;
+  }
+}
