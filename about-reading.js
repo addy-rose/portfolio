@@ -121,7 +121,7 @@ function startFlatCarousel() {
   });
 }
 
-import('./about-book-carousel.js')
+import('./about-book-carousel.js?v=3')
   .then(({ enhanceReading }) => enhanceReading({
     books: reading, panel, track, pause, reducedMotion: reduced, reveal, dismiss
   }))

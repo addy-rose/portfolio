@@ -1,0 +1,166 @@
+.mood-project .refresh-intro {
+  margin-inline: auto;
+  text-align: center;
+}
+.mood-project .refresh-intro .back-link,
+.mood-project .refresh-intro p,
+.mood-project .refresh-chapter > p,
+.mood-project .refresh-media {
+  margin-inline: auto;
+}
+.mood-project .refresh-actions,
+.mood-project .refresh-facts { justify-content: center; }
+.mood-project .refresh-hero,
+.mood-project .refresh-chapter { text-align: center; }
+.mood-project .refresh-phone-media figure:only-child {
+  width: 100%;
+  justify-self: center;
+}
+.mood-project .mood-live h2 { margin-bottom: clamp(24px, 4vw, 46px); }
+.mood-live { scroll-margin-top: 36px; }
+
+.mood-phone {
+  --phone-paper: #fbf9f1;
+  --phone-ink: #26342d;
+  --phone-note: #4a5b51;
+  --phone-panel: #e6ede2;
+  --phone-disc: #d4e1d0;
+  --phone-line: #bac8ba;
+  --phone-action: #344e42;
+  --phone-action-text: #fffdf5;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 374px);
+  min-width: 0;
+  min-height: 620px;
+  margin: 0 auto 12px;
+  padding: 15px clamp(13px, 4vw, 24px) 24px;
+  border: 7px solid #26322b;
+  border-radius: 43px;
+  background: var(--phone-paper);
+  color: var(--phone-ink);
+  box-shadow: 0 14px 32px #26382b2b;
+  text-align: center;
+  font-family: Roboto, Arial, sans-serif;
+}
+.mood-phone[data-theme="dark"] {
+  --phone-paper: #202a25;
+  --phone-ink: #f5f5e9;
+  --phone-note: #d2ddce;
+  --phone-panel: #344239;
+  --phone-disc: #43584a;
+  --phone-line: #687e70;
+  --phone-action: #dcebd7;
+  --phone-action-text: #26342d;
+}
+.mood-phone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 20px;
+  color: var(--phone-note);
+}
+.mood-phone-top span { font-size: .75rem; font-weight: 700; letter-spacing: .065em; text-transform: uppercase; }
+main#main .mood-phone h3 {
+  margin: 0 0 10px;
+  color: var(--phone-ink);
+  font: 700 clamp(1.44rem, 5.5vw, 1.9rem)/1.15 Roboto, Arial, sans-serif;
+  letter-spacing: -.03em;
+}
+.mood-phone .mood-content > p {
+  margin: 0 auto 16px;
+  color: var(--phone-note);
+  font-size: .94rem;
+  line-height: 1.45;
+}
+.mood-phone button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  color: inherit;
+  background: transparent;
+  font: 700 .9rem/1.25 Roboto, Arial, sans-serif;
+}
+.mood-phone :is(button, textarea):focus-visible { outline: 2px solid var(--phone-ink); outline-offset: 3px; }
+.mood-phone button:disabled { opacity: .55; }
+.mood-phone .mood-primary { background: var(--phone-action); color: var(--phone-action-text); }
+.mood-phone .mood-secondary { border-color: var(--phone-line); }
+.mood-phone .mood-check-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.mood-phone .mood-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 193px;
+  margin: 16px auto 0;
+  padding: 12px;
+  isolation: isolate;
+  border-radius: 22px;
+  background: var(--phone-panel);
+}
+.mood-phone .mood-stage::before {
+  position: absolute;
+  z-index: -1;
+  width: min(64%, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--phone-disc);
+  content: "";
+}
+.mood-stone-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-bottom: 6px;
+}
+.mood-phone img { display: block; max-width: 100%; height: auto; }
+.mood-stone-stack img, .mood-stage > img { width: var(--stone-width); }
+.mood-stone-stack img + img { margin-block-end: -23px; }
+.mood-stone-stack[data-settling] img:last-child { animation: mood-settle 320ms ease-out both; }
+@keyframes mood-settle { from { transform: translateY(-20px); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) {
+  .mood-stone-stack[data-settling] img:last-child { animation: none; }
+}
+.mood-phone .mood-choice-row, .mood-phone .mood-finish-grid, .mood-phone .mood-appearance-row {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+}
+.mood-phone .mood-choice-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mood-phone .mood-finish-grid, .mood-phone .mood-appearance-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mood-phone :is(.mood-choice-row,.mood-finish-grid,.mood-appearance-row) button {
+  min-width: 0;
+  padding: 6px 2px;
+  border-color: var(--phone-line);
+  font-size: clamp(.57rem, 2.1vw, .78rem);
+}
+.mood-phone [aria-pressed="true"] { border-color: var(--phone-action); background: var(--phone-disc); }
+.mood-choice-row img { width: 42px; margin: 0 auto 4px; }
+.mood-phone .mood-entry {
+  width: 100%;
+  min-height: 115px;
+  padding: 12px;
+  border: 1px solid var(--phone-line);
+  border-radius: 12px;
+  color: var(--phone-ink);
+  background: var(--phone-panel);
+  font: inherit;
+}
+.mood-report-count { margin: 14px 0 0; color: var(--phone-note); }
+.mood-report-count div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--phone-line);
+  font-size: .86rem;
+}
+.mood-report-count dd { margin: 0; }

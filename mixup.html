@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Blend two tracks and play the result on a record styled from your cover art.">
+  <title>Mixup — Adebay Rosczyk</title>
+  <link rel="stylesheet" href="style.css?v=development">
+  <link rel="stylesheet" href="portfolio-type.css?v=3">
+  <link rel="stylesheet" href="mixup.css">
+  <script type="module" src="mixup.js"></script>
+</head>
+<body class="mixup-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="site-name" href="index.html">Adebay Rosczyk</a>
+    <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="playground.html">Playground</a><a href="about.html">About Me</a></nav>
+  </header>
+  <main id="main" class="wrap mixup-main">
+    <a class="back-link" href="playground.html#mixup">← Playground</a>
+    <div class="mixup-heading">
+      <h1>Make your own <em>mixup.</em></h1>
+      <p>Pick two songs. Put them on one record.</p>
+    </div>
+    <div class="mixup-studio">
+      <form id="mix-form" class="mix-panel">
+        <div class="mix-fields">
+          <fieldset>
+            <legend>Track A</legend>
+            <label>Audio file<input type="file" name="trackA" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg"></label>
+            <label>Cover art <small>optional</small><input type="file" name="artA" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+            <label>Tempo <small>optional</small><input type="number" name="bpmA" min="40" max="240" placeholder="Auto-detect BPM"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Track B</legend>
+            <label>Audio file<input type="file" name="trackB" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg"></label>
+            <label>Cover art <small>optional</small><input type="file" name="artB" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+            <label>Tempo <small>optional</small><input type="number" name="bpmB" min="40" max="240" placeholder="Auto-detect BPM"></label>
+          </fieldset>
+        </div>
+        <label>Record title<input type="text" name="title" maxlength="70" placeholder="Name your mix"></label>
+        <label>Track balance <span class="mix-balance-label" aria-hidden="true">A <span>B</span></span><input type="range" name="balance" min="0" max="100" value="50"></label>
+        <div class="mix-actions"><button class="mix-primary" type="submit">Blend tracks</button><button type="button" id="mix-demo">Try demo tracks</button></div>
+        <p class="mix-note">Local blending uses beat matching and stays in your browser.</p>
+        <details id="mix-ai-options" hidden>
+          <summary>AI blend</summary>
+          <p class="mix-note">This option sends both audio files to Kie AI and uses the deployment owner’s credits. Use audio you have permission to upload. Up to 4 MB per file.</p>
+          <label>Style direction<input name="aiStyle" maxlength="100" placeholder="Warm drums and a smooth transition"></label>
+          <label>Studio access code<input name="aiCode" type="password" autocomplete="off"></label>
+          <button type="button" id="mix-ai">Send audio to Kie AI</button>
+        </details>
+        <p id="mix-status" role="status" aria-live="polite"></p>
+      </form>
+      <section class="mix-player" aria-labelledby="record-title">
+        <div class="mix-turntable" id="mix-turntable" aria-hidden="true">
+          <div class="mix-vinyl"><div class="mix-vinyl-label"></div></div>
+          <div class="mix-tonearm"></div>
+          <div class="mix-sleeve"><span>MIXUP</span><strong id="sleeve-title">Two tracks,<br>one record</strong></div>
+        </div>
+        <div class="mix-player-info">
+          <h2 id="record-title">Your record</h2>
+          <p id="mix-tracklist">Blend two tracks to press your record.</p>
+          <audio id="mix-audio" aria-label="Play your mix" controls hidden></audio>
+          <div id="mix-export" hidden>
+            <div class="mix-actions">
+              <a id="mix-download" class="mix-primary" download>Download mix</a>
+              <button id="mix-export-mp3" type="button" hidden>Export MP3</button>
+            </div>
+            <a id="mix-save-mp3" download hidden>Download MP3</a>
+            <details><summary>Add to your music library</summary><p>Save your mix, then import it as a local file. For Spotify, export an MP3.</p><ul>
+              <li><a href="https://support.apple.com/guide/music/import-items-already-on-your-computer-mus3081/mac">Import into Apple Music</a></li>
+              <li><a href="https://support.spotify.com/us/article/local-files/">Add to Spotify Local Files</a></li>
+            </ul></details>
+          </div>
+        </div>
+      </section>
+    </div>
+    <noscript><p>Turn on JavaScript to blend and play tracks.</p></noscript>
+  </main>
+  <footer class="footer wrap"><small>© 2026 Adebay Rosczyk</small></footer>
+</body>
+</html>

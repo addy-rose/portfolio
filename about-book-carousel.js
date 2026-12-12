@@ -1,5 +1,7 @@
 import { createBookScene } from './about-book-scene.js';
 
+const BOOK_TURN_MS = 920;
+
 export async function enhanceReading({ books, panel, track, pause, reducedMotion, reveal, dismiss }) {
   const stage = await createBookScene(books);
   const viewport = track.parentElement;
@@ -11,8 +13,6 @@ export async function enhanceReading({ books, panel, track, pause, reducedMotion
   let position = books.length + Math.max(0, initialBook);
   let destination = position;
   let frame;
-  let timer;
-  let playing = false;
   const indexOf = position => (position % books.length + books.length) % books.length;
   const targets = books.map(book => {
     const button = document.createElement('button');
@@ -48,23 +48,9 @@ export async function enhanceReading({ books, panel, track, pause, reducedMotion
     drawTargets();
   }
 
-  function setPlaying(value) {
-    playing = value;
-    clearInterval(timer);
-    pause.textContent = playing ? 'Pause' : 'Play';
-    pause.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' carousel animation');
-    if (playing) {
-      timer = setInterval(() => {
-        if (document.hidden || viewport.matches(':hover, :focus-within')) return;
-        select(destination + 1, false);
-      }, 4200);
-    }
-  }
-
-  function select(next, announce = true, focus = false) {
+  function select(next, focus = false) {
     cancelAnimationFrame(frame);
     destination = next;
-    if (announce) setPlaying(false);
     const from = position;
     const start = performance.now();
 
@@ -74,7 +60,7 @@ export async function enhanceReading({ books, panel, track, pause, reducedMotion
       drawTargets();
       const index = indexOf(next);
       if (focus) targets[index].focus({ preventScroll: true });
-      if (announce) reveal(books[index], true);
+      reveal(books[index], true);
     }
 
     if (reducedMotion.matches || from === next) {
@@ -84,7 +70,7 @@ export async function enhanceReading({ books, panel, track, pause, reducedMotion
 
     surface.dataset.moving = 'true';
     function animate(time) {
-      const elapsed = Math.min(1, (time - start) / 520);
+      const elapsed = Math.min(1, (time - start) / BOOK_TURN_MS);
       if (elapsed >= 1 || reducedMotion.matches) {
         finish();
         return;
@@ -110,21 +96,13 @@ export async function enhanceReading({ books, panel, track, pause, reducedMotion
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     if (surface.dataset.moving === 'true') return;
-    select(destination + (event.key === 'ArrowRight' ? 1 : -1), true, true);
-  });
-
-  pause.addEventListener('click', () => {
-    if (!playing) dismiss();
-    setPlaying(!playing);
-  });
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) setPlaying(false);
+    select(destination + (event.key === 'ArrowRight' ? 1 : -1), true);
   });
 
   panel.dataset.view = '3d';
   viewport.tabIndex = -1;
   track.replaceWith(surface);
-  setPlaying(false);
+  pause.hidden = true;
   resize();
   new ResizeObserver(resize).observe(viewport);
 }

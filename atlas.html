@@ -10,8 +10,8 @@
   <link href="project-refresh.css?v=3" rel="stylesheet">
   <script defer src="script.js?v=6"></script>
 
-  <link rel="stylesheet" href="portfolio-type.css?v=2">
-  <link rel="stylesheet" href="atlas-case.css?v=2">
+  <link rel="stylesheet" href="portfolio-type.css?v=3">
+  <link rel="stylesheet" href="atlas-case.css?v=3">
 </head>
 <body class="refresh-project atlas-project">
   <a class="skip" href="#main">Skip to content</a>
@@ -23,84 +23,86 @@
     <a class="back-link atlas-back" href="index.html#work">← All work</a>
     <section class="atlas-opening" aria-labelledby="atlas-title">
       <div class="atlas-intro">
-        <p class="eyebrow">University of Michigan · UX redesign</p>
-        <h1 id="atlas-title">Atlas Schedule Builder</h1>
-        <p class="atlas-lead">Helping students find open classes they can take and fit into their week.</p>
-        <p class="atlas-summary">Using a first-year schedule, I explored how Atlas could show open sections, prerequisites, and credit load in one view.</p>
+        <p class="eyebrow">University of Michigan · Schedule planning</p>
+        <h1 id="atlas-title">Atlas Schedule Builder Redesign</h1>
+        <p class="atlas-lead">Which classes can I actually take?</p>
+        <p class="atlas-summary">I redesigned the planning flow for an incoming Michigan student. The prototype brings together open sections, prerequisites, and credit load so students can make a workable plan before registration.</p>
         <div class="refresh-actions">
           <a href="https://www.figma.com/proto/1JAzWnmqM0AMkqsZXh7q6S/final-artdes?page-id=136-2&amp;node-id=145-256&amp;starting-point-node-id=145-256&amp;scaling=scale-down" class="button dark">Try the prototype</a>
           <a href="https://www.figma.com/design/1JAzWnmqM0AMkqsZXh7q6S/final-artdes?node-id=136-846">Figma boards</a>
         </div>
-        <dl class="refresh-facts">
-          <div><dt>Role</dt><dd>UX and interaction design</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Tool</dt><dd>Figma</dd></div>
-        </dl>
       </div>
-      <figure class="atlas-preview">
-        <div class="atlas-preview-frame">
-          <img src="assets/project-refresh/atlas-home.png?v=2" alt="Atlas Schedule Builder with credit count, course search and weekly calendar" width="2112" height="1784" fetchpriority="high">
-        </div>
-        <figcaption>
-          <span>The schedule and credit count stay visible as students look for courses.</span>
-          <a href="assets/project-refresh/atlas-home.png?v=2" aria-label="Open the full-size schedule builder image">Full-size image</a>
-        </figcaption>
-      </figure>
+      <dl class="atlas-facts">
+        <div><dt>Role</dt><dd>UX and interaction design</dd></div>
+        <div><dt>Timeline</dt><dd>2026</dd></div>
+        <div><dt>Process</dt><dd>First-year scenario, workflow review, Figma</dd></div>
+        <div><dt>Deliverable</dt><dd>Interactive redesign concept</dd></div>
+      </dl>
     </section>
-    <div class="refresh-story">
-      <section class="refresh-chapter" id="atlas-context">
-        <h2>What is Atlas Schedule Builder?</h2>
-        <div class="atlas-chapter-copy">
-          <div>
-            <p>Atlas is the University of Michigan–Ann Arbor’s tool for exploring courses, instructors, and majors. Its Schedule Builder, developed by the Center for Academic Innovation with the Registrar’s Office and other campus partners, lets students search for classes, compare possible schedules, and block off personal time.</p>
-            <a href="https://ai.umich.edu/blog-posts/atlas-schedule-builder-student-choice/">U-M’s introduction to Schedule Builder</a>
-          </div>
-          <div>
-            <p>Students can send a plan to their Wolverine Access Backpack. They enroll through Wolverine Access during their registration appointment.</p>
-            <a href="https://csprod.dsc.umich.edu/htmldoc/eng/dftie/lsaa/htm/sr_ss_schedulebuilder.html">U-M’s Schedule Builder guide</a>
-          </div>
-        </div>
-      </section>
-      <section class="refresh-chapter" id="eligibility">
-        <div class="atlas-chapter-copy">
-          <h2>Show availability and eligibility together</h2>
-          <p>I gave open sections their own default view and surfaced prerequisites next to the course. If a requirement is missing, students can look for an eligible alternative or learn when an override might apply.</p>
-        </div>
-        <figure class="refresh-media">
-          <img src="assets/project-refresh/atlas-eligible.png?v=2" alt="Course eligibility panel with prerequisites and an override option" width="2112" height="1784" loading="lazy">
-          <figcaption>
-            <span>The eligibility check explains the missing requirement and offers a next step.</span>
-            <a href="assets/project-refresh/atlas-eligible.png?v=2" aria-label="Open the full-size course eligibility image">Full-size image</a>
-          </figcaption>
+    <section class="atlas-section" id="comparison" aria-labelledby="comparison-title">
+      <p class="eyebrow">Before and after</p>
+      <h2 id="comparison-title">From finding a class to knowing it fits</h2>
+      <div class="atlas-comparison">
+        <figure class="atlas-shot">
+          <h3>Before · Original Schedule Builder</h3>
+          <a class="atlas-image" href="assets/project-refresh/atlas-original.webp"><img src="assets/project-refresh/atlas-original.webp" width="1821" height="709" alt="University of Michigan’s original Schedule Builder showing a course list, section choices, and a weekly calendar" fetchpriority="high"></a>
+          <figcaption>Atlas already brings courses and a calendar together. For a first-time planner, the next question is whether a promising section is available and realistic to take. <a href="https://atlas-dev.ai.umich.edu/">Original screenshot from U-M Atlas</a></figcaption>
         </figure>
-      </section>
-      <section class="refresh-chapter" id="registration">
-        <div class="atlas-chapter-copy">
-          <h2>Make the Backpack handoff explicit</h2>
-          <p>I added a review step so students can check their planned sections and credits before sending them to Backpack. The confirmation explains that registration is still a separate step.</p>
-        </div>
-        <figure class="refresh-media">
-          <img src="assets/project-refresh/atlas-backpack.png?v=2" alt="Atlas review screen listing planned courses before sending them to Backpack" width="2112" height="1784" loading="lazy">
-          <figcaption>
-            <span>The review shows what will go into Backpack.</span>
-            <a href="assets/project-refresh/atlas-backpack.png?v=2" aria-label="Open the full-size Backpack review image">Full-size image</a>
-          </figcaption>
+        <figure class="atlas-shot">
+          <h3>After · My redesign</h3>
+          <a class="atlas-image" href="assets/project-refresh/atlas-home.png?v=2"><img src="assets/project-refresh/atlas-home.png?v=2" width="2112" height="1784" alt="Redesigned Atlas with open-section filtering, a visible credit count, and the weekly calendar" fetchpriority="high"></a>
+          <figcaption>Open sections come first. Students can see their credit total alongside the calendar as they build the week. Select either image to view it full size.</figcaption>
         </figure>
-      </section>
-      <section class="refresh-chapter" id="appearance">
-        <div class="atlas-chapter-copy">
-          <h2>Carry the same hierarchy into dark mode</h2>
-          <p>I used the same course, calendar, and credit-load structure in both appearances so the key decisions stay in the same place.</p>
+      </div>
+    </section>
+    <section class="atlas-section" id="student-struggles" aria-labelledby="struggles-title">
+      <p class="eyebrow">The first-year scenario</p>
+      <h2 id="struggles-title">An open seat is only one part of the decision</h2>
+      <p class="atlas-section-intro">I worked through a first-semester planning scenario. Imagine Jordan, an incoming LSA student, choosing courses around a weekly schedule for the first time. Four questions shaped the redesign.</p>
+      <dl class="atlas-questions">
+        <div><dt>Is there an open seat?</dt><dd>A section that fits the calendar can still be closed or waitlisted.</dd></div>
+        <div><dt>Am I eligible?</dt><dd>Finding a prerequisites list still leaves a student to work out which requirement applies to them and what to do next.</dd></div>
+        <div><dt>Is this a manageable load?</dt><dd>A first-year student may see a credit total and still need context for what it means.</dd></div>
+        <div><dt>Did I register?</dt><dd>Sending a plan to Backpack and enrolling happen at different points in the process.</dd></div>
+      </dl>
+    </section>
+    <section class="atlas-section" id="eligibility" aria-labelledby="eligibility-title">
+      <div class="atlas-decision">
+        <div>
+          <p class="eyebrow">Course selection</p>
+          <h2 id="eligibility-title">Check the requirements where you choose the class</h2>
+          <p>I made open sections the default and kept waitlisted options visible as backups. In Jordan’s scenario, EECS 280 surfaces a missing prerequisite next to the course, with an eligible alternative and information about when an override might apply.</p>
+          <p>I kept the credit total beside the weekly calendar and added guidance as the total changes, so Jordan can weigh the workload while there’s still time to adjust it.</p>
         </div>
-        <figure class="refresh-media">
-          <img src="assets/project-refresh/atlas-dark.png?v=2" alt="Atlas Schedule Builder in dark mode" width="2112" height="1784" loading="lazy">
-          <figcaption>
-            <span>The home view in dark mode.</span>
-            <a href="assets/project-refresh/atlas-dark.png?v=2" aria-label="Open the full-size dark mode image">Full-size image</a>
-          </figcaption>
+        <figure class="atlas-shot">
+          <a class="atlas-image" href="assets/project-refresh/atlas-eligible.png?v=2"><img src="assets/project-refresh/atlas-eligible.png?v=2" width="2112" height="1784" alt="Redesigned eligibility screen showing a missing prerequisite, an alternative, and override guidance" loading="lazy"></a>
+          <figcaption>The eligibility panel gives a reason and a next step.</figcaption>
         </figure>
-      </section>
-    </div>
+      </div>
+    </section>
+    <section class="atlas-section" id="registration" aria-labelledby="registration-title">
+      <div class="atlas-decision">
+        <div>
+          <p class="eyebrow">Registration handoff</p>
+          <h2 id="registration-title">Make the next step after Backpack explicit</h2>
+          <p>I added a review step for sections and credits before sending the plan. The handoff explains that the plan is saved to Backpack and tells the student to return to Wolverine Access at their registration appointment.</p>
+          <a href="https://csprod.dsc.umich.edu/htmldoc/eng/dftie/lsaa/htm/sr_ss_schedulebuilder.html">U-M’s Schedule Builder guide</a>
+        </div>
+        <figure class="atlas-shot">
+          <a class="atlas-image" href="assets/project-refresh/atlas-backpack.png?v=2"><img src="assets/project-refresh/atlas-backpack.png?v=2" width="2112" height="1784" alt="Redesigned review screen listing courses and credits before sending the plan to Backpack" loading="lazy"></a>
+          <figcaption>Jordan can verify exactly what will be sent.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="atlas-section atlas-reflection" id="outcome" aria-labelledby="outcome-title">
+      <p class="eyebrow">Outcome and next steps</p>
+      <h2 id="outcome-title">Make it easier to recover when a course falls through</h2>
+      <p>The Figma prototype follows a first-time planner from search through the Backpack handoff. I learned to treat a missing prerequisite as a point where the design can help someone keep planning. In a usability test, I’d ask students to build a schedule, recover from an ineligible course, and explain when they would actually be enrolled.</p>
+      <details class="atlas-appearance"><summary>See the dark appearance</summary><figure class="atlas-shot">
+        <a class="atlas-image" href="assets/project-refresh/atlas-dark.png?v=2"><img src="assets/project-refresh/atlas-dark.png?v=2" width="2112" height="1784" alt="Redesigned Atlas schedule view in dark mode" loading="lazy"></a>
+        <figcaption>Course search, the calendar, and the credit load stay in the same positions.</figcaption>
+      </figure></details>
+    </section>
   </main>
   <footer class="footer wrap"><small>© 2026 Adebay Rosczyk</small></footer>
 </body>

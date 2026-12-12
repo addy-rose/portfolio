@@ -36,3 +36,9 @@ Keep the complete assets folder when deploying.
 
 PAGES
 index.html / lasso.html / reddit.html / playground.html / library.html / 404.html
+
+Mixup
+The local mixer works on static hosting. To enable the optional AI workflow on
+a Netlify deployment, set KIE_API_KEY and MIXUP_ACCESS_CODE as server-side
+environment variables. Share the access code only with people you want to
+authorize to use your Kie AI credits. Keep both values out of this repository.
