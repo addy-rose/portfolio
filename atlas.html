@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="An open seat tells you there’s room in a section. Students still need to know whether they can take it and how it fits their week.">
+  <meta name="description" content="A redesign of Atlas Schedule Builder that helps Michigan students check section availability, prerequisites, and credit load while planning their week.">
   <title>Atlas Schedule Builder Redesign — Adebay Rosczyk</title>
 
   <link href="style.css?v=development" rel="stylesheet">
   <link href="project-refresh.css?v=3" rel="stylesheet">
   <script defer src="script.js?v=6"></script>
 
-<link rel="stylesheet" href="portfolio-type.css?v=2">
+  <link rel="stylesheet" href="portfolio-type.css?v=2">
+  <link rel="stylesheet" href="atlas-case.css">
 </head>
 <body class="refresh-project atlas-project">
   <a class="skip" href="#main">Skip to content</a>
@@ -19,16 +20,30 @@
     <nav aria-label="Main navigation"><a aria-current="location" href="index.html#work">Work</a><a href="playground.html">Playground</a><a href="about.html">About Me</a></nav>
   </header>
   <main id="main" class="wrap">
-    <section class="refresh-intro">
-      <a class="back-link" href="index.html#work">← All work</a>
-      <span class="eyebrow">University of Michigan · Course planning</span>
-      <h1>Atlas Schedule Builder Redesign</h1>
-      <p class="refresh-thesis">An open seat tells you there’s room in a section. Students still need to know whether they can take it and how it fits their week.</p>
-      <p>In this redesign, I used a first-year student’s schedule to explore how Atlas could show section availability, prerequisites, and credit load while students build their weekly plan.</p>
-      <dl class="refresh-facts"><div><dt>Role</dt><dd>UX and interaction design</dd></div><div><dt>When</dt><dd>2026</dd></div><div><dt>Toolkit</dt><dd>Figma</dd></div></dl>
-      <div class="refresh-actions"><a href="https://www.figma.com/proto/1JAzWnmqM0AMkqsZXh7q6S/final-artdes?page-id=136-2&amp;node-id=145-256&amp;starting-point-node-id=145-256&amp;scaling=scale-down" class="button dark">Try the Figma prototype</a><a href="https://www.figma.com/design/1JAzWnmqM0AMkqsZXh7q6S/final-artdes?node-id=136-846">See the Figma boards</a></div>
+    <a class="back-link atlas-back" href="index.html#work">← All work</a>
+    <section class="atlas-opening" aria-labelledby="atlas-title">
+      <div class="atlas-intro">
+        <p class="eyebrow">University of Michigan · UX redesign</p>
+        <h1 id="atlas-title">Atlas Schedule Builder</h1>
+        <p class="atlas-lead">Helping students find open classes they can take and fit into their week.</p>
+        <p class="atlas-summary">Using a first-year schedule, I explored how Atlas could show open sections, prerequisites, and credit load in one view.</p>
+        <div class="refresh-actions">
+          <a href="https://www.figma.com/proto/1JAzWnmqM0AMkqsZXh7q6S/final-artdes?page-id=136-2&amp;node-id=145-256&amp;starting-point-node-id=145-256&amp;scaling=scale-down" class="button dark">Try the prototype</a>
+          <a href="https://www.figma.com/design/1JAzWnmqM0AMkqsZXh7q6S/final-artdes?node-id=136-846">Figma boards</a>
+        </div>
+        <dl class="refresh-facts">
+          <div><dt>Role</dt><dd>UX and interaction design</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Tool</dt><dd>Figma</dd></div>
+        </dl>
+      </div>
+      <figure class="atlas-preview">
+        <div class="atlas-preview-frame">
+          <img src="assets/project-refresh/atlas-home.png?v=2" alt="Atlas Schedule Builder with credit count, course search and weekly calendar" width="2112" height="1784" fetchpriority="high">
+        </div>
+        <figcaption>The schedule and credit count stay visible as students look for courses.</figcaption>
+      </figure>
     </section>
-    <div class="refresh-hero"><figure><img src="assets/project-refresh/atlas-home.png?v=2" alt="Atlas Schedule Builder with credit count, course search and weekly calendar" width="1056" height="892" loading="lazy"><figcaption>The schedule and credit count remain visible as students look for courses.</figcaption></figure></div>
     <div class="refresh-story">
       <section class="refresh-chapter" id="atlas-context">
         <h2>What is Atlas Schedule Builder?</h2>
