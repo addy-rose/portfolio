@@ -283,7 +283,10 @@
   filter: drop-shadow(0 4px 9px #1e3e2f24);
 }
 .case-comparison figcaption strong { display: block; color: var(--case-ink); }
-#try-title { margin-bottom: 12px; }
+#try.case-section {
+  padding: clamp(42px, 6vw, 80px) clamp(12px, 3vw, 42px) clamp(18px, 3vw, 36px);
+}
+#try-title { margin-bottom: clamp(24px, 4vw, 44px); }
 .case-prototype .prototype-layout {
   display: grid;
   grid-template-columns: minmax(0, 343px) minmax(0, 260px);
@@ -448,3 +451,92 @@
   border-color: #f4f14e;
   background: radial-gradient(circle, #f4f14e 44%, #354226 45%);
 }
+
+.figma-contribution-tabs,
+.figma-contribution-range,
+.figma-contribution-panel {
+  position: absolute;
+  box-sizing: border-box;
+  left: 13.08%;
+  width: 73.84%;
+  color: var(--demo-ink);
+  font-family: Roboto, Arial, sans-serif;
+}
+.figma-contribution-tabs {
+  top: 25.37%;
+  height: 5.48%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: .8cqw;
+  border-radius: 99px;
+  background: var(--demo-card);
+}
+.figma-contribution-tabs > button {
+  padding: 0 1cqw;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: 700 2.85cqw/1 Roboto, Arial, sans-serif;
+}
+.figma-contribution-tabs > button[aria-pressed="true"] {
+  background: #f5f254;
+  color: #232024;
+}
+.figma-contribution-range {
+  top: 32.53%;
+  height: 4.74%;
+  padding: 0 2.7cqw;
+  border: 1px solid var(--demo-line);
+  border-radius: 2.7cqw;
+  background: var(--demo-surface);
+  font-size: 3cqw;
+  font-weight: 700;
+}
+.figma-contribution-panel {
+  top: 38.25%;
+  bottom: 24%;
+  overflow: auto;
+  background: var(--demo-surface);
+  font-size: 3.35cqw;
+  line-height: 1.44;
+}
+.figma-demo-frame {
+  --demo-ink: #232024;
+  --demo-surface: #fbf9f5;
+  --demo-card: #eeece8;
+  --demo-line: #d4d6d0;
+}
+.figma-demo-frame[data-theme="dark"] {
+  --demo-ink: #f5f7f0;
+  --demo-surface: #121713;
+  --demo-card: #2c342d;
+  --demo-line: #536357;
+  color-scheme: dark;
+}
+main#main .figma-contribution-panel .figma-panel-title {
+  margin: 0 0 2.5cqw;
+  color: inherit;
+  font: 700 4.4cqw/1.22 Roboto, Arial, sans-serif;
+  letter-spacing: normal;
+}
+.figma-contribution-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.figma-contribution-list li {
+  padding: 2.3cqw 2.7cqw;
+  border-bottom: 1px solid var(--demo-line);
+}
+.figma-material-row { display: flex; justify-content: space-between; }
+.figma-contribution-list button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+.figma-contribution-list small { display: block; font-size: .88em; }
