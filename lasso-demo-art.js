@@ -55,14 +55,12 @@ function position(element, [x, y, width, height]) {
 const contributionScreens = new Set(['history', 'updatedHistory', 'deleted']);
 const contributionViews = { overview: 'Overview', breakdown: 'Breakdown', journey: 'Journey' };
 const contributionActions = new Set(['detail', 'earlier', 'glass']);
-const materialCategories = {
-  'PET plastic': 'Plastic',
-  'HDPE plastic': 'Plastic',
-  Glass: 'Glass',
-  Aluminum: 'Metal',
-  'Steel / tin': 'Metal',
-  'Unknown / other': 'Other'
-};
+const exportedContributionControls = [
+  ['Open menu', 'menu', 371, 92, 44, 44],
+  ['Home', 'home', 114, 860, 117, 62],
+  ['Contributions', 'history', 237, 860, 126, 62],
+  ['Lasso Loop home', 'home', 58, 96, 76, 36]
+];
 
 function sampleContributions(demo, range) {
   const records = [
@@ -76,7 +74,7 @@ function sampleContributions(demo, range) {
   return records;
 }
 
-function addContributionViews(frame, host, demo, defaultRange) {
+function addContributionViews(frame, host, demo, defaultRange, exportedView) {
   const range = demo.contributionRange || defaultRange;
   const tabs = document.createElement('div');
   tabs.className = 'figma-contribution-tabs';
@@ -96,6 +94,9 @@ function addContributionViews(frame, host, demo, defaultRange) {
     tabs.append(button);
   }
 
+  frame.append(tabs);
+  if (exportedView === 'journey') return false;
+
   const filter = document.createElement('select');
   filter.className = 'figma-contribution-range';
   filter.setAttribute('aria-label', 'Contribution date range');
@@ -107,7 +108,8 @@ function addContributionViews(frame, host, demo, defaultRange) {
     renderFrame(host, demo);
     host.querySelector('.figma-contribution-range').focus({ preventScroll: true });
   });
-  frame.append(tabs, filter);
+  frame.append(filter);
+  if (exportedView) return false;
 
   if (demo.contributionView === 'overview' && range === defaultRange) return false;
 
@@ -119,38 +121,17 @@ function addContributionViews(frame, host, demo, defaultRange) {
   title.className = 'figma-panel-title';
   const list = document.createElement('ul');
   list.className = 'figma-contribution-list';
-  if (demo.contributionView === 'breakdown') {
-    title.textContent = 'Material breakdown';
-    const counts = { Plastic: 0, Glass: 0, Metal: 0 };
-    for (const record of records) {
-      const category = materialCategories[record.material] || 'Other';
-      counts[category] = (counts[category] || 0) + 1;
-    }
-    for (const [material, count] of Object.entries(counts)) {
-      const row = document.createElement('li');
-      row.className = 'figma-material-row';
-      const label = document.createElement('span');
-      label.textContent = material;
-      const total = document.createElement('strong');
-      total.textContent = `${count} ${count === 1 ? 'photo' : 'photos'}`;
-      row.append(label, total);
-      list.append(row);
-    }
-  } else {
-    title.textContent = demo.contributionView === 'journey'
-      ? 'Recycling journey'
-      : `${records.length} photos contributed`;
-    for (const record of records) {
-      const row = document.createElement('li');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = record.name;
-      button.dataset.svgAction = record.action;
-      const details = document.createElement('small');
-      details.textContent = `${record.material} · ${record.date}`;
-      row.append(button, details);
-      list.append(row);
-    }
+  title.textContent = `${records.length} photos contributed`;
+  for (const record of records) {
+    const row = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = record.name;
+    button.dataset.svgAction = record.action;
+    const details = document.createElement('small');
+    details.textContent = `${record.material} · ${record.date}`;
+    row.append(button, details);
+    list.append(row);
   }
   panel.append(title, list);
   frame.append(panel);
@@ -163,6 +144,11 @@ function renderFrame(host, demo) {
   const artwork = key === 'material' && demo.material === 'PET plastic' ? 'selected' :
     key === 'edit' && demo.editLabel === 'Unknown / other' ? 'editSelected' : key;
   const [sprite, tile, tiles, controls] = screens[artwork];
+  const isContributionScreen = contributionScreens.has(key);
+  const defaultRange = key === 'history' ? 'week' : 'all';
+  const exportedView = isContributionScreen && demo.contributionView !== 'overview'
+    ? demo.contributionView
+    : null;
   const frame = document.createElement('div');
   frame.className = 'figma-demo-frame';
   frame.dataset.theme = demo.darkMode ? 'dark' : 'light';
@@ -170,11 +156,27 @@ function renderFrame(host, demo) {
   frame.style.backgroundImage = `url("assets/lasso-case/demo-${variant}-${sprite}.webp")`;
   frame.style.backgroundSize = `${tiles * 100}% 100%`;
   frame.style.backgroundPositionX = `${tiles > 1 ? tile * 100 / (tiles - 1) : 0}%`;
+  if (exportedView) {
+    const range = demo.contributionRange || defaultRange;
+    const view = exportedView === 'breakdown' ? `breakdown-${range}` : 'journey';
+    frame.classList.add('figma-exported-contribution');
+    frame.style.backgroundImage = `url("assets/lasso-case/contributions/${view}-${frame.dataset.theme}@2x.png")`;
+    frame.style.backgroundSize = '100% 100%';
+    frame.style.backgroundPositionX = '0';
+  }
   frame.setAttribute('role', 'group');
-  frame.setAttribute('aria-label', `Lasso Loop: ${key}`);
+  frame.setAttribute('aria-label', `Lasso Loop: ${exportedView ? contributionViews[exportedView] : key}`);
+  if (exportedView) {
+    const description = document.createElement('span');
+    description.className = 'figma-screen-description';
+    description.textContent = exportedView === 'breakdown'
+      ? 'Material breakdown showing the number of plastic, glass, and metal contributions.'
+      : 'How closed-loop recycling works: collect used containers, sort and process materials, then make new products.';
+    frame.append(description);
+  }
 
   const label = labelOverlays[key];
-  if (label) {
+  if (label && !exportedView) {
     const [bounds, lightColor, darkColor, prefix, original, suffix = ''] = label;
     const material = ['review', 'success', 'fail'].includes(key) ? demo.material : demo.savedLabel;
     if (material && material !== original) {
@@ -187,10 +189,10 @@ function renderFrame(host, demo) {
     }
   }
 
-  const showContributionPanel = contributionScreens.has(key) &&
-    addContributionViews(frame, host, demo, key === 'history' ? 'week' : 'all');
+  const showContributionPanel = isContributionScreen &&
+    addContributionViews(frame, host, demo, defaultRange, exportedView);
 
-  for (const [label, action, ...bounds] of controls) {
+  for (const [label, action, ...bounds] of exportedView ? exportedContributionControls : controls) {
     if (showContributionPanel && contributionActions.has(action)) continue;
     const control = document.createElement('button');
     control.type = 'button';

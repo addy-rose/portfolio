@@ -185,8 +185,36 @@
   line-height: 1.66;
 }
 .case-section em { color: var(--case-ink); }
-.case-section .case-persona-link,
-#brand-color p + p { margin-top: 14px; }
+main#main #brand-title {
+  max-width: 36ch;
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  line-height: 1.12;
+}
+#brand-color > p { max-width: 76ch; }
+.brand-examples { margin: 26px 0 0; }
+.brand-example-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 172px));
+  justify-content: center;
+  gap: clamp(12px, 6vw, 76px);
+  padding: clamp(16px, 3vw, 34px);
+  background: #e2eae1;
+  border: 1px solid var(--case-line);
+  border-radius: 16px;
+}
+.brand-example-screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid #23362c;
+  border-radius: 8%;
+}
+.brand-examples figcaption {
+  margin-top: 9px;
+  color: var(--case-muted);
+  font-size: .9rem;
+}
+.case-section .case-persona-link { margin-top: 14px; }
 
 .case-facts {
   display: grid;
@@ -529,7 +557,6 @@ main#main .figma-contribution-panel .figma-panel-title {
   padding: 2.3cqw 2.7cqw;
   border-bottom: 1px solid var(--demo-line);
 }
-.figma-material-row { display: flex; justify-content: space-between; }
 .figma-contribution-list button {
   padding: 0;
   border: 0;
@@ -540,3 +567,36 @@ main#main .figma-contribution-panel .figma-panel-title {
   text-align: left;
 }
 .figma-contribution-list small { display: block; font-size: .88em; }
+
+
+.figma-exported-contribution .figma-contribution-tabs {
+  background: transparent;
+}
+.figma-exported-contribution .figma-contribution-tabs > button,
+.figma-exported-contribution .figma-contribution-tabs > button[aria-pressed="true"] {
+  color: transparent;
+  background: transparent;
+}
+.figma-exported-contribution .figma-contribution-range {
+  opacity: 0;
+}
+.figma-exported-contribution:has(.figma-contribution-range:focus-visible)::after {
+  content: "";
+  position: absolute;
+  left: 13.08%;
+  top: 32.53%;
+  width: 73.84%;
+  height: 4.74%;
+  border-radius: 2.7cqw;
+  outline: 2px solid #315e55;
+  pointer-events: none;
+}
+
+
+.figma-screen-description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
